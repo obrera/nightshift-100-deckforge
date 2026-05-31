@@ -1,0 +1,6 @@
+services:
+  deckforge:
+    build: .
+    environment:
+      PORT: '3000'
+      PUBLIC_BASE_URL: https://deckforge100.colmena.dev

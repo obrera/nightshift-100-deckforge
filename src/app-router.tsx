@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter } from 'react-router'
 
 import type { ShellNotFoundProps } from '@/shell/data-access/shell-not-found-props'
 
@@ -8,7 +8,10 @@ export const appRouter = createBrowserRouter(
   [
     {
       children: [
-        { element: <Navigate replace to="/wallet" />, index: true },
+        {
+          index: true,
+          lazy: () => import('@/deckforge/feature/deckforge-feature-entry'),
+        },
         {
           lazy: () => import('@/about/feature/about-feature'),
           path: 'about',
@@ -22,9 +25,9 @@ export const appRouter = createBrowserRouter(
           loader: (): ShellNotFoundProps => ({
             links: [
               {
-                description: 'Learn what this starter includes and how the wallet playground is organized.',
-                title: 'About',
-                to: '/about',
+                description: 'Return to the DeckForge playable loadout builder.',
+                title: 'DeckForge',
+                to: '/',
               },
               {
                 description: 'Open the wallet screen if you were looking for connection and signing tools.',
@@ -39,6 +42,7 @@ export const appRouter = createBrowserRouter(
       element: (
         <ShellFeature
           links={[
+            { label: 'DeckForge', to: '/' },
             { label: 'Wallet', to: '/wallet' },
             { label: 'About', to: '/about' },
           ]}
